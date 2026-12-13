@@ -46,7 +46,7 @@ knife4j:
 
 # searchApi
 search-api:
-  api-key: zfEhuZhCHvmkRMjBjRG4ckhE
+  api-key: ${你的api}
 
 mybatis-plus:
   configuration:
