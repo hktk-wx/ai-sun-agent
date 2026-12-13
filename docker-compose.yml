@@ -1,0 +1,41 @@
+services:
+  # 后端 Spring Boot（context-path=/api，端口 8123）
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-sun-agent-backend
+    environment:
+      # DashScope API Key（application.yml 里用的是 ${AI_DASHSCOPE_API_KEY}）
+      # 建议在服务器上用 .env 文件或环境变量覆盖，别把真实 key 写死在 compose 里
+      AI_DASHSCOPE_API_KEY: ${AI_DASHSCOPE_API_KEY}
+      # 可选：覆盖数据库连接（默认值已写在 application-prod.yml）
+      # DB_URL: jdbc:postgresql://你的数据库IP:5432/wx-ai-agent
+      # DB_USERNAME: xxx
+      # DB_PASSWORD: xxx
+    volumes:
+      # 持久化「生成的文件」：后端容器里 user.dir=/app，文件写到 /app/tmp/file
+      - ./tmp:/app/tmp
+    # ports:
+    #   - "8123:8123"   # 可选：直接暴露后端端口调试；前端已走内网，一般不需要
+    restart: unless-stopped
+    networks:
+      - app
+
+  # 前端 Vue + Nginx（对外入口，端口 80）
+  frontend:
+    build:
+      context: ./ai-sun-agent-frontend
+      dockerfile: Dockerfile
+    container_name: ai-sun-agent-frontend
+    ports:
+      - "80:80"   # 访问入口 http://<服务器IP>
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - app
+
+networks:
+  app:
+    driver: bridge
