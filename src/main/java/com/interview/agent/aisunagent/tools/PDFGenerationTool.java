@@ -31,7 +31,7 @@ public class PDFGenerationTool {
                 PdfFont font = PdfFontFactory.createFont(
                         "STSong-Light", "UniGB-UCS2-H"
                 );
-                document.add(new Paragraph(content).setFont(font));
+                document.add(new Paragraph(stripNonBmp(content)).setFont(font));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -40,6 +40,15 @@ public class PDFGenerationTool {
         } catch (RuntimeException e) {
             return "Error generating PDF: " + e.getMessage();
         }
+    }
+
+    private static String stripNonBmp(String text) {
+        if (text == null) return "";
+        StringBuilder sb = new StringBuilder(text.length());
+        text.codePoints()
+                .filter(cp -> cp <= 0xFFFF)   // 只保留 BMP 范围内字符
+                .forEach(sb::appendCodePoint);
+        return sb.toString();
     }
 
 }

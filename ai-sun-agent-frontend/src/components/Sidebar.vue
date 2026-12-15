@@ -10,7 +10,6 @@ const route = useRoute()
 
 const navItems = [
   { name: 'chat', path: '/', label: '对话', icon: '💬' },
-  { name: 'prompts', path: '/prompts', label: '提示词', icon: '📝' },
   { name: 'settings', path: '/settings', label: '设置', icon: '⚙️' },
 ]
 

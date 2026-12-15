@@ -37,6 +37,9 @@ public class WebSearchTool {
             String response = HttpUtil.get(SEARCH_API_URL, paramMap);
             JSONObject jsonObject = JSONUtil.parseObj(response);
             JSONArray organicResults = jsonObject.getJSONArray("organic_results");
+            if (organicResults == null || organicResults.isEmpty()){
+                return "Error serarch";
+            }
             List<Object> objects = organicResults.subList(0, 5);
             String result = objects.stream().map(obj -> {
                 JSONObject tmpJSONObject = (JSONObject) obj;

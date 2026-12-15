@@ -6,11 +6,6 @@ const router = createRouter({
   routes: [
     { path: '/', name: 'chat', component: ChatView },
     {
-      path: '/prompts',
-      name: 'prompts',
-      component: () => import('@/views/PromptView.vue'),
-    },
-    {
       path: '/settings',
       name: 'settings',
       component: () => import('@/views/SettingsView.vue'),

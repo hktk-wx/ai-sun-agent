@@ -31,13 +31,11 @@ src/
 ├── main.ts                # 入口
 ├── App.vue                # 布局（侧边栏 + 路由出口）
 ├── types.ts               # 类型定义
-├── config/prompts.ts      # 三份默认提示词
 ├── api/
 │   ├── chat.ts            # 普通 Agent SSE + Manus SSE 接口
 │   └── demo.ts            # 演示模式模拟数据
 ├── stores/
 │   ├── settings.ts        # apiBase / 模型 / 演示模式
-│   ├── prompts.ts         # 提示词（localStorage 持久化）
 │   └── chat.ts            # 会话 / 消息 / 流式收发
 ├── components/
 │   ├── Sidebar.vue        # 侧边栏（模式切换 / 会话列表 / 导航）

@@ -11,11 +11,17 @@ import java.io.InputStreamReader;
  * 终端操作工具
  */
 public class TerminalOperationTool {
+
+    private static final boolean IS_WINDOWS =
+            System.getProperty("os.name", "").toLowerCase().contains("win");
+
     @Tool(description = "Execute a command in the terminal")
     public String executeTerminalCommand(@ToolParam(description = "Command to execute in the terminal") String command){
         StringBuilder output = new StringBuilder();
         try {
-            ProcessBuilder builder = new ProcessBuilder("cmd.exe", "/c", command);
+            ProcessBuilder builder = IS_WINDOWS
+                    ? new ProcessBuilder("cmd.exe", "/c", command)
+                    : new ProcessBuilder("sh", "-c", command);
             Process process = builder.start();
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));){
                 String line;
