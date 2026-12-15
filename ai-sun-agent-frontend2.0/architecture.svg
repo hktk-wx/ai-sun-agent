@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" width="1240" height="760" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Sun · AI 自律 2.0 前端架构示意图</title>
+  <desc id="archDesc">双模式 Vue 3 工作台通过 /api 代理连接 Spring Boot 后端；现有普通 Agent 与 Manus 流式接口均为纯文本，结构化 SSE 为待后端确认的建议。当前阶段只有静态视觉预览与提示词，不接真实后端。</desc>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAF7EF"/>
+      <stop offset="0.55" stop-color="#F4F9F3"/>
+      <stop offset="1" stop-color="#FAF7EF"/>
+    </linearGradient>
+    <linearGradient id="warmGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD166"/>
+      <stop offset="1" stop-color="#FF8A5B"/>
+    </linearGradient>
+    <linearGradient id="coolGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F7FBF7"/>
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFC94D" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FFC94D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCool" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7CE3B8" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#7CE3B8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#14352B" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#5E8377" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowWarm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#C2410C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#14352B" flood-opacity="0.16"/>
+    </filter>
+    <style>
+      .t { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .m { font-family: "Cascadia Code", Consolas, "JetBrains Mono", monospace; }
+      .h1 { font-size: 24px; font-weight: 700; fill: #14352B; }
+      .sub { font-size: 12.5px; fill: #526D61; }
+      .h2 { font-size: 14px; font-weight: 700; fill: #14352B; }
+      .h3 { font-size: 12px; font-weight: 700; fill: #14352B; }
+      .body { font-size: 11.5px; fill: #355348; }
+      .small { font-size: 10.5px; fill: #526D61; }
+      .code { font-family: "Cascadia Code", Consolas, "JetBrains Mono", monospace; font-size: 10.5px; fill: #355348; }
+      .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1240" height="760" fill="url(#bgGrad)"/>
+  <rect width="1240" height="760" fill="url(#grid)"/>
+  <ellipse cx="260" cy="90" rx="380" ry="190" fill="url(#glowWarm)"/>
+  <ellipse cx="1010" cy="400" rx="420" ry="280" fill="url(#glowCool)"/>
+  <path d="M0 0H1240V122H0Z" fill="#FAF7EF" fill-opacity="0.5"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="t h1">Sun · AI 自律 2.0 — 前端架构示意图</text>
+  <text x="40" y="72" class="t sub">双模式工作台：普通 Agent 专注对话，Manus 负责任务拆解与执行监控</text>
+  <g>
+    <rect x="956" y="32" width="244" height="32" rx="16" fill="#F4F9F4" stroke="#14352B" stroke-opacity="0.1"/>
+    <circle cx="976" cy="48" r="4" fill="#C2410C"/>
+    <text x="988" y="52" class="t body" font-size="11.5">当前阶段：静态视觉 + 提示词</text>
+  </g>
+  <text x="1198" y="100" text-anchor="end" class="t small">图例：实线 = 当前方案　·　虚线 = 待评审</text>
+
+  <!-- Main flow: User -->
+  <rect x="40" y="170" width="150" height="112" rx="18" fill="url(#cardGrad)" stroke="#14352B" stroke-opacity="0.12" filter="url(#softShadow)"/>
+  <circle cx="115" cy="201" r="14" fill="#B45309" fill-opacity="0.12" stroke="#B45309" stroke-opacity="0.45"/>
+  <circle cx="115" cy="197" r="4" fill="#B45309"/>
+  <path d="M106 210c1.5-4.8 5-7.2 9-7.2s7.5 2.4 9 7.2" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="115" y="236" text-anchor="middle" class="t h3">用户</text>
+  <text x="115" y="253" text-anchor="middle" class="t body" font-size="11">浏览器</text>
+  <text x="115" y="269" text-anchor="middle" class="t small">目标 / 对话 / 停止</text>
+
+  <!-- Arrow user -> frontend -->
+  <line x1="194" y1="226" x2="230" y2="226" stroke="#5E8377" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Frontend shell -->
+  <rect x="238" y="130" width="612" height="312" rx="22" fill="url(#cardGrad)" stroke="#14352B" stroke-opacity="0.14" filter="url(#softShadow)"/>
+  <rect x="238" y="130" width="612" height="54" rx="22" fill="#14352B" fill-opacity="0.025"/>
+  <text x="262" y="160" class="t h2">Vue 3 前端 Shell</text>
+  <text x="262" y="175" class="t small">Vite + TypeScript + Pinia + Tailwind CSS　/　ai-manus 布局结构</text>
+  <g>
+    <rect x="714" y="143" width="116" height="27" rx="13.5" fill="#B45309" fill-opacity="0.1" stroke="#B45309" stroke-opacity="0.32"/>
+    <circle cx="729" cy="156.5" r="3.5" fill="#B45309"/>
+    <text x="739" y="160.5" class="t badge" fill="#B45309">普通 Agent</text>
+  </g>
+  <g>
+    <rect x="714" y="174" width="116" height="15" rx="7.5" fill="none"/>
+    <circle cx="729" cy="181.5" r="3" fill="#0F766E"/>
+    <text x="739" y="185" class="t small" fill="#0F766E">Manus 模式可切换</text>
+  </g>
+
+  <!-- Sidebar card -->
+  <rect x="260" y="204" width="158" height="216" rx="14" fill="#F8FBF7" stroke="#14352B" stroke-opacity="0.08"/>
+  <text x="274" y="228" class="t h3">会话侧栏</text>
+  <text x="404" y="228" text-anchor="end" class="m small">276px</text>
+  <line x1="274" y1="239" x2="404" y2="239" stroke="#14352B" stroke-opacity="0.07"/>
+  <circle cx="281" cy="260" r="4" fill="#C2410C"/>
+  <text x="292" y="263.5" class="t body">品牌 SUN</text>
+  <rect x="274" y="278" width="130" height="28" rx="8" fill="#B45309" fill-opacity="0.1" stroke="#B45309" stroke-opacity="0.22"/>
+  <text x="286" y="296" class="t body" fill="#9A3412">＋ 新对话</text>
+  <rect x="274" y="316" width="130" height="30" rx="9" fill="#14352B" fill-opacity="0.04" stroke="#14352B" stroke-opacity="0.08"/>
+  <text x="286" y="335.5" class="t body">模式切换</text>
+  <text x="286" y="367" class="t small">会话列表</text>
+  <rect x="274" y="377" width="130" height="12" rx="6" fill="#14352B" fill-opacity="0.05"/>
+  <rect x="274" y="395" width="102" height="12" rx="6" fill="#14352B" fill-opacity="0.04"/>
+  <text x="274" y="418" class="t small" font-size="10">持久化：localStorage</text>
+
+  <!-- Chat workspace card -->
+  <rect x="432" y="204" width="196" height="216" rx="14" fill="#F8FBF7" stroke="#14352B" stroke-opacity="0.08"/>
+  <text x="446" y="228" class="t h3">对话工作区</text>
+  <text x="614" y="228" text-anchor="end" class="m small">≤760px</text>
+  <line x1="446" y1="239" x2="614" y2="239" stroke="#14352B" stroke-opacity="0.07"/>
+  <text x="446" y="261" class="t body">空状态 / 示例任务卡</text>
+  <text x="446" y="281" class="t body">消息流（Markdown 安全渲染）</text>
+  <line x1="446" y1="291" x2="614" y2="291" stroke="#14352B" stroke-opacity="0.05"/>
+  <rect x="446" y="306" width="164" height="36" rx="10" fill="#14352B" fill-opacity="0.04" stroke="#14352B" stroke-opacity="0.08"/>
+  <text x="458" y="328" class="t body">Composer（Enter 发送）</text>
+  <g>
+    <rect x="446" y="354" width="104" height="25" rx="12.5" fill="#B45309" fill-opacity="0.1" stroke="#B45309" stroke-opacity="0.3"/>
+    <text x="498" y="370.5" text-anchor="middle" class="t body" font-size="10.5" fill="#9A3412">发送</text>
+  </g>
+  <g>
+    <rect x="558" y="354" width="52" height="25" rx="12.5" fill="none" stroke="#14352B" stroke-opacity="0.13" stroke-dasharray="3 3"/>
+    <text x="584" y="370.5" text-anchor="middle" class="t small" font-size="10">停止</text>
+  </g>
+  <text x="446" y="403" class="t small">普通模式：不显示任务面板</text>
+
+  <!-- Mission card (conditional) -->
+  <rect x="640" y="204" width="192" height="216" rx="14" fill="#F5FBF7" stroke="url(#coolGrad)" stroke-opacity="0.5" stroke-dasharray="5 4"/>
+  <text x="654" y="228" class="t h3" fill="#0F766E">Manus 任务控制台</text>
+  <text x="818" y="228" text-anchor="end" class="m small" fill="#0F766E">382px</text>
+  <line x1="654" y1="239" x2="818" y2="239" stroke="#14352B" stroke-opacity="0.07"/>
+  <text x="654" y="261" class="t body">目标 / 运行状态</text>
+  <text x="654" y="281" class="t body">计划清单 / 步骤时间线</text>
+  <text x="654" y="301" class="t body">工具调用 / 真实产物</text>
+  <text x="654" y="321" class="t body">最终结论 / 复制结果</text>
+  <g>
+    <rect x="654" y="336" width="76" height="24" rx="12" fill="#0F766E" fill-opacity="0.1" stroke="#0F766E" stroke-opacity="0.3"/>
+    <circle cx="667" cy="348" r="3" fill="#0F766E"/>
+    <text x="676" y="352" class="t body" font-size="10" fill="#0F766E">仅 Manus</text>
+  </g>
+  <text x="654" y="383" class="t small">窄屏（&lt;1180px）改为抽屉</text>
+  <text x="654" y="403" class="t small" fill="#B45309">演示数据 ≠ 真实执行</text>
+
+  <!-- Arrow frontend <-> backend -->
+  <line x1="854" y1="250" x2="896" y2="250" stroke="#5E8377" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="875" y="234" text-anchor="middle" class="m small" fill="#355348">/api</text>
+  <text x="875" y="270" text-anchor="middle" class="t small">Proxy</text>
+
+  <!-- Backend -->
+  <rect x="900" y="130" width="300" height="312" rx="22" fill="url(#cardGrad)" stroke="#14352B" stroke-opacity="0.14" filter="url(#softShadow)"/>
+  <text x="922" y="160" class="t h2">Spring Boot 后端</text>
+  <text x="922" y="176" class="m small">Maven · context-path /api · :8123</text>
+  <rect x="922" y="194" width="256" height="42" rx="11" fill="#14352B" fill-opacity="0.035" stroke="#14352B" stroke-opacity="0.08"/>
+  <text x="934" y="219.5" class="t h3">AiController</text>
+  <rect x="922" y="250" width="122" height="82" rx="11" fill="#B45309" fill-opacity="0.05" stroke="#B45309" stroke-opacity="0.22"/>
+  <text x="934" y="270" class="t body" fill="#9A3412">普通 Agent</text>
+  <text x="934" y="288" class="t small">/love_app/chat/sse</text>
+  <text x="934" y="305" class="m small" fill="#355348">Flux&lt;String&gt;</text>
+  <text x="934" y="322" class="t small">纯文本分片</text>
+  <rect x="1056" y="250" width="122" height="82" rx="11" fill="#0F766E" fill-opacity="0.06" stroke="#0F766E" stroke-opacity="0.24"/>
+  <text x="1068" y="270" class="t body" fill="#0F766E">Manus</text>
+  <text x="1068" y="288" class="t small">/manus/chat</text>
+  <text x="1068" y="305" class="m small" fill="#355348">SseEmitter</text>
+  <text x="1068" y="322" class="t small">"Step N: ..."</text>
+  <rect x="922" y="346" width="256" height="40" rx="11" fill="#14352B" fill-opacity="0.035" stroke="#14352B" stroke-opacity="0.08"/>
+  <text x="934" y="371" class="m small">/api/ai/files</text>
+  <text x="1166" y="371" text-anchor="end" class="t small">文件列表 / 下载</text>
+  <text x="922" y="412" class="t small" fill="#B45309">现状：无命名 JSON 事件；Manus 无 sessionId</text>
+  <text x="922" y="428" class="t small" fill="#526D61">超时 300000ms · 旧前端仅做纯文本解析</text>
+
+  <!-- Boundary header -->
+  <line x1="40" y1="474" x2="1200" y2="474" stroke="#14352B" stroke-opacity="0.07"/>
+  <text x="40" y="504" class="t h2">数据接入边界</text>
+  <text x="176" y="504" class="t small">页面只依赖 ChatAdapter 接口，不直接绑定 URL / EventSource</text>
+  <g>
+    <rect x="906" y="488" width="294" height="24" rx="12" fill="#F4F9F4" stroke="#14352B" stroke-opacity="0.08"/>
+    <text x="1053" y="504" text-anchor="middle" class="t small">Vite：/api → http://localhost:8123</text>
+  </g>
+
+  <!-- Card 1: Normal existing -->
+  <rect x="40" y="526" width="360" height="150" rx="16" fill="url(#cardGrad)" stroke="#15803D" stroke-opacity="0.28"/>
+  <rect x="56" y="541" width="56" height="20" rx="10" fill="#15803D" fill-opacity="0.11"/>
+  <text x="84" y="555" text-anchor="middle" class="t badge" fill="#15803D">已存在</text>
+  <text x="124" y="556" class="t h3">普通 Agent · 当前接口</text>
+  <text x="56" y="585" class="m code">GET /api/ai/love_app/chat/sse</text>
+  <text x="56" y="607" class="t body">Flux&lt;String&gt; → SSE 纯文本分片</text>
+  <text x="56" y="628" class="t body">以 [DONE] / 正常关闭结束流</text>
+  <text x="56" y="655" class="t small">UI：低仪式感消息流，不显示任务面板</text>
+
+  <!-- Card 2: Manus existing -->
+  <rect x="440" y="526" width="360" height="150" rx="16" fill="url(#cardGrad)" stroke="#0F766E" stroke-opacity="0.34"/>
+  <rect x="456" y="541" width="112" height="20" rx="10" fill="#B45309" fill-opacity="0.12"/>
+  <text x="512" y="555" text-anchor="middle" class="t badge" fill="#B45309">已存在 · 仅纯文本</text>
+  <text x="580" y="556" class="t h3">Manus · 当前接口</text>
+  <text x="456" y="585" class="m code">GET /api/ai/manus/chat</text>
+  <text x="456" y="607" class="t body">WxManus + SseEmitter（5 分钟）</text>
+  <text x="456" y="628" class="t body">"Step N: ..." → 无法确认工具 / 产物</text>
+  <text x="456" y="655" class="t small">UI：有限步骤展示 + 降级提示，不伪造状态</text>
+
+  <!-- Card 3: Proposed contract -->
+  <rect x="840" y="526" width="360" height="150" rx="16" fill="#F8FBF7" stroke="#0F766E" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+  <rect x="856" y="541" width="104" height="20" rx="10" fill="#0F766E" fill-opacity="0.1"/>
+  <text x="908" y="555" text-anchor="middle" class="t badge" fill="#0F766E">建议 · 待确认</text>
+  <text x="974" y="556" class="t h3">统一结构化 SSE（目标）</text>
+  <text x="856" y="585" class="m code">POST /api/ai/chat/stream</text>
+  <text x="856" y="607" class="t body">meta · plan · step · text</text>
+  <text x="856" y="628" class="t body">tool_call · tool_result · artifact</text>
+  <text x="856" y="655" class="t small">done · error　fetch 流 + AbortController 停止</text>
+
+  <!-- Footer -->
+  <text x="40" y="716" class="t small">下一轮实现：先适配现有接口 + 显式演示模式；需要完整任务控制台时，再推动后端评审结构化 SSE。本图为规划示意，不代表接口已经实现。</text>
+  <text x="1200" y="716" text-anchor="end" class="t small">Sun · 2.0 · architecture.svg</text>
+</svg>

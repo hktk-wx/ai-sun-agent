@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#faf7ef" />
+    <meta
+      name="description"
+      content="Sun · AI 自律 — 普通 Agent 与 Manus 双模式前端视觉方案（静态样式稿）。"
+    />
+    <title>Sun · AI 自律 — 双模式视觉方案</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <!-- Icon sprite: keeps the markup light and lets every icon inherit currentColor. -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </symbol>
+      <symbol id="i-agent" viewBox="0 0 24 24">
+        <path d="M12 2.8 14 9l6.2 2-6.2 2-2 6.2-2-6.2L3.8 11 10 9z" />
+        <circle cx="19" cy="5" r="1.1" fill="currentColor" stroke="none" />
+        <circle cx="5" cy="19" r="1.1" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z" />
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M20 4c-8 .2-14 3.2-14 9a5 5 0 0 0 5 5c5.8 0 8.8-6 9-14Z" />
+        <path d="M4 20c2.5-4.5 6-7.5 10-9" />
+      </symbol>
+      <symbol id="i-route" viewBox="0 0 24 24">
+        <circle cx="6" cy="19" r="2" />
+        <circle cx="18" cy="5" r="2" />
+        <path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+        <path d="M14 3v5h5M9 13h6M9 17h6" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3.5" y="5" width="17" height="15" rx="3" />
+        <path d="M8 3v4M16 3v4M3.5 10h17" />
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2.5" />
+        <path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14.9-3M4 5v3h3M4 13a8 8 0 0 0 14.9 3M20 19v-3h-3" />
+      </symbol>
+      <symbol id="i-thumb-up" viewBox="0 0 24 24">
+        <path d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+      </symbol>
+      <symbol id="i-thumb-down" viewBox="0 0 24 24">
+        <path d="M17 14V2M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+      <symbol id="i-braces" viewBox="0 0 24 24">
+        <path d="M9 4C7 4 7 6 7 8s-1 3-2 3c1 0 2 1 2 3s0 4 2 4M15 4c2 0 2 2 2 4s1 3 2 3c-1 0-2 1-2 3s0 4-2 4" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1Z" />
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3.2 2" />
+      </symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24">
+        <rect x="3.5" y="4" width="17" height="16" rx="3" />
+        <path d="M14 4v16" />
+      </symbol>
+      <symbol id="i-paperclip" viewBox="0 0 24 24">
+        <path d="M21 11.5 12.2 20.3a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.6 5.6l-9 9a2 2 0 0 1-2.8-2.8l8.5-8.5" />
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M21 11.5a8 8 0 0 1-8 8H5l-2 2V11.5a8 8 0 1 1 18 0Z" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6M20 4 10 14M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
+      </symbol>
+    </svg>
+
+    <div
+      class="app"
+      id="app"
+      data-mode="normal"
+      data-panel="closed"
+      data-sidebar="closed"
+      data-empty="true"
+    >
+      <!-- Atmosphere: Aceternity-style aurora + beams adapted as progressive CSS layers. -->
+      <div class="ambient" aria-hidden="true">
+        <div class="ambient__grid"></div>
+        <div class="ambient__aurora">
+          <span class="blob blob--warm"></span>
+          <span class="blob blob--cool"></span>
+          <span class="blob blob--cyan"></span>
+        </div>
+        <div class="ambient__beams"><span></span><span></span><span></span><span></span></div>
+        <div class="ambient__spotlight"></div>
+        <div class="ambient__grain"></div>
+      </div>
+
+      <aside class="sidebar" id="sidebar" aria-label="会话导航">
+        <div class="brand">
+          <a class="brand__mark" href="./index.html" aria-label="Sun 首页">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <defs>
+                <linearGradient id="brandSun" x1="8" y1="8" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F59E0B" />
+                  <stop offset="1" stop-color="#F97316" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M20 7v4M9 12.5l2.8 2.8M31 12.5l-2.8 2.8M5 29h30"
+                fill="none"
+                stroke="url(#brandSun)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                opacity=".8"
+              />
+              <path
+                d="M11 29a9 9 0 0 1 18 0"
+                fill="none"
+                stroke="url(#brandSun)"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <path d="M15 29a5 5 0 0 1 10 0" fill="url(#brandSun)" />
+            </svg>
+          </a>
+          <div class="brand__text">
+            <span class="brand__name">SUN</span>
+            <span class="brand__sub">AI 自律教练</span>
+          </div>
+          <span class="brand__badge">2.0</span>
+        </div>
+
+        <button class="new-chat" id="newChat" type="button">
+          <svg class="ico"><use href="#i-plus" /></svg>
+          <span>新对话</span>
+        </button>
+
+        <div class="mode-switch" role="group" aria-label="Agent 模式">
+          <span class="mode-thumb" aria-hidden="true"></span>
+          <button
+            class="mode-btn"
+            type="button"
+            data-mode-btn="normal"
+            aria-pressed="true"
+          >
+            <svg class="ico"><use href="#i-sun" /></svg>
+            <span>普通 Agent</span>
+          </button>
+          <button
+            class="mode-btn"
+            type="button"
+            data-mode-btn="manus"
+            aria-pressed="false"
+          >
+            <svg class="ico"><use href="#i-agent" /></svg>
+            <span>Manus</span>
+          </button>
+        </div>
+        <p class="mode-hint" id="modeHint">随时可聊，Sun 会记得这场对话里发生的事。</p>
+
+        <nav class="session-nav" aria-label="会话列表">
+          <div class="session-group">
+            <div class="group-label">今天</div>
+            <button
+              class="session"
+              type="button"
+              data-session="sleep"
+              data-session-mode="normal"
+              data-title="被加班打乱的睡眠"
+              data-prompt="已经连续三天一点才睡了，明天还要早起。我觉得自己特别没救。"
+            >
+              <span class="session__icon"><svg class="ico"><use href="#i-chat" /></svg></span>
+              <span class="session__body">
+                <span class="session__title">被加班打乱的睡眠</span>
+                <span class="session__meta">普通 Agent · 20:18</span>
+              </span>
+            </button>
+            <button
+              class="session"
+              type="button"
+              data-session="quit"
+              data-session-mode="normal"
+              data-title="戒烟第 3 天：撑过下午"
+              data-prompt="戒烟第 3 天，下午总是特别想抽。帮我想个办法撑过今天。"
+            >
+              <span class="session__icon"><svg class="ico"><use href="#i-leaf" /></svg></span>
+              <span class="session__body">
+                <span class="session__title">戒烟第 3 天：撑过下午</span>
+                <span class="session__meta">普通 Agent · 昨天</span>
+              </span>
+            </button>
+          </div>
+          <div class="session-group">
+            <div class="group-label">本周</div>
+            <button
+              class="session is-manus"
+              type="button"
+              data-session="plan"
+              data-session-mode="manus"
+              data-title="7 天早睡重启计划"
+              data-task-title="7 天早睡重启计划"
+              data-artifact="7-day-sleep-reset.pdf"
+              data-query="shift workers sleep hygiene habit formation"
+              data-prompt="帮我生成一份 7 天早睡重启计划，要适合经常加班的我，最后给我一份 PDF。"
+            >
+              <span class="session__icon"><svg class="ico"><use href="#i-agent" /></svg></span>
+              <span class="session__body">
+                <span class="session__title">7 天早睡重启计划</span>
+                <span class="session__meta"><span class="mini-badge">MANUS</span> · 周二</span>
+              </span>
+            </button>
+            <button
+              class="session"
+              type="button"
+              data-session="sunday"
+              data-session-mode="normal"
+              data-title="周复盘：总在周日焦虑"
+              data-prompt="每到周日晚上我就特别焦虑，什么都不想做。陪我复盘一下这是怎么回事。"
+            >
+              <span class="session__icon"><svg class="ico"><use href="#i-calendar" /></svg></span>
+              <span class="session__body">
+                <span class="session__title">周复盘：总在周日焦虑</span>
+                <span class="session__meta">普通 Agent · 周日</span>
+              </span>
+            </button>
+            <button
+              class="session"
+              type="button"
+              data-session="run"
+              data-session-mode="normal"
+              data-title="晨间跑步的启动阻力"
+              data-prompt="我想晨跑，但每次闹钟响了都会按掉。帮我把启动阻力变小一点。"
+            >
+              <span class="session__icon"><svg class="ico"><use href="#i-spark" /></svg></span>
+              <span class="session__body">
+                <span class="session__title">晨间跑步的启动阻力</span>
+                <span class="session__meta">普通 Agent · 上周</span>
+              </span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar__footer">
+          <button class="side-link" id="openPromptSide" type="button">
+            <svg class="ico"><use href="#i-braces" /></svg>
+            <span>生成提示词</span>
+            <svg class="ico side-link__chev"><use href="#i-chevron-right" /></svg>
+          </button>
+          <button
+            class="side-link"
+            type="button"
+            data-toast="样式稿未包含设置页；实现阶段会补上模型、演示模式与后端地址设置。"
+          >
+            <svg class="ico"><use href="#i-settings" /></svg>
+            <span>偏好设置</span>
+          </button>
+          <div class="user-chip">
+            <span class="user-chip__avatar">S</span>
+            <span class="user-chip__text">
+              <strong>本地预览</strong>
+              <span>示例数据 · 非真实会话</span>
+            </span>
+            <span class="user-chip__online" aria-hidden="true"></span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button
+            class="icon-btn topbar__menu"
+            id="menuBtn"
+            type="button"
+            aria-label="打开会话列表"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg class="ico"><use href="#i-menu" /></svg>
+          </button>
+
+          <div class="topbar__heading">
+            <span class="topbar__eyebrow" id="topEyebrow">普通 AGENT</span>
+            <h1 id="pageTitle">新对话</h1>
+          </div>
+
+          <div class="topbar__actions">
+            <span class="chip chip--demo">
+              <span class="dot" aria-hidden="true"></span>
+              示例数据
+            </span>
+            <span class="chip chip--tech">
+              <svg class="ico"><use href="#i-chat" /></svg>
+              SSE 流式
+            </span>
+            <button class="ghost-btn" id="promptBtn" type="button">
+              <svg class="ico"><use href="#i-braces" /></svg>
+              <span>提示词</span>
+            </button>
+            <button
+              class="icon-btn panel-toggle"
+              id="panelBtn"
+              type="button"
+              aria-label="打开任务控制台"
+              aria-controls="missionPanel"
+              aria-expanded="false"
+              data-tip="任务控制台"
+            >
+              <svg class="ico"><use href="#i-panel" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="content">
+          <main class="stage" id="mainStage">
+            <section class="empty-state" id="emptyState" aria-labelledby="heroTitle">
+              <div class="hero">
+                <span class="hero__eyebrow">
+                  <span class="eyebrow__star" aria-hidden="true"></span>
+                  <span id="heroEyebrow">普通 AGENT · 教练式陪伴</span>
+                </span>
+                <h2 class="hero__title" id="heroTitle">
+                  把自律，交给<br /><span class="grad">今天的一小步。</span>
+                </h2>
+                <p class="hero__copy" id="heroCopy">
+                  我是 Sun，你的长期自律教练。不催你、不评判，只陪你把「想要改变」拆成「<strong>现在就能做</strong>」。
+                </p>
+                <div class="suggestions" id="suggestions" aria-label="试试这样开始"></div>
+                <div class="hero__foot">
+                  <span class="line" aria-hidden="true"></span>
+                  <span id="heroFootText">不必完美，只要愿意回来。</span>
+                  <span class="line line--right" aria-hidden="true"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="thread" id="thread" aria-label="对话内容" aria-live="polite" hidden>
+              <div class="thread__inner" id="threadInner"></div>
+            </section>
+
+            <footer class="composer-wrap">
+              <div class="composer">
+                <div class="composer__top">
+                  <button
+                    class="composer__attach"
+                    type="button"
+                    aria-label="添加附件"
+                    data-tip="附件（暂未接入）"
+                    data-toast="当前后端还没有附件上传接口，这个入口仅作视觉占位。"
+                  >
+                    <svg class="ico"><use href="#i-paperclip" /></svg>
+                  </button>
+                  <label class="sr-only" for="composerInput">输入消息</label>
+                  <textarea
+                    id="composerInput"
+                    rows="1"
+                    placeholder="说说今天发生了什么，或者你现在最想做的一小步…"
+                    autocomplete="off"
+                  ></textarea>
+                </div>
+                <div class="composer__bottom">
+                  <div class="composer__context">
+                    <span class="mode-pill" id="composerMode">
+                      <span id="composerModeIcon"><svg class="ico"><use href="#i-sun" /></svg></span>
+                      <span id="composerModeLabel">普通 Agent</span>
+                    </span>
+                    <span class="composer__hint">Enter 发送 · Shift+Enter 换行</span>
+                  </div>
+                  <button
+                    class="send-btn"
+                    id="sendBtn"
+                    type="button"
+                    aria-label="发送消息"
+                    data-tip="发送"
+                  >
+                    <svg class="ico"><use href="#i-arrow-up" /></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="composer__legal">
+                Sun 是 AI 自律教练，回答只是陪伴与参考，<strong>不能替代医疗或心理专业建议</strong>。
+                <span class="composer__preview-note">· 当前为静态样式稿</span>
+              </p>
+            </footer>
+          </main>
+
+          <aside class="mission" id="missionPanel" aria-label="Manus 任务控制台">
+            <div class="mission__scroll">
+              <div class="mission__head">
+                <div>
+                  <span class="overline">MANUS · MISSION CONTROL</span>
+                  <h2>任务控制台</h2>
+                </div>
+                <button
+                  class="icon-btn"
+                  id="missionClose"
+                  type="button"
+                  aria-label="收起任务控制台"
+                  data-tip="收起"
+                >
+                  <svg class="ico"><use href="#i-close" /></svg>
+                </button>
+              </div>
+
+              <div class="mission-card">
+                <div class="mission-status">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  执行中 · 第 4 / 5 步
+                </div>
+                <div class="mission-task-title js-task-title">7 天早睡重启计划</div>
+                <p class="mission-task-desc">
+                  先拆解目标，再检索资料、生成内容并导出结果文件。
+                </p>
+                <div
+                  class="progress"
+                  role="progressbar"
+                  aria-label="任务进度"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="72"
+                >
+                  <span style="width: 72%"></span>
+                </div>
+                <div class="progress__meta">
+                  <span>3 / 5 步已完成</span>
+                  <span>72%</span>
+                </div>
+              </div>
+
+              <section class="mission-section" aria-labelledby="timelineLabel">
+                <h3 class="section-label" id="timelineLabel">执行计划</h3>
+                <div class="timeline">
+                  <span class="timeline__beam" aria-hidden="true"></span>
+                  <div class="step is-done">
+                    <span class="step__marker"><svg class="ico"><use href="#i-check" /></svg></span>
+                    <div class="step__body">
+                      <div class="step__title">理解目标与约束</div>
+                      <div class="step__meta">1.2s</div>
+                    </div>
+                  </div>
+                  <div class="step is-done">
+                    <span class="step__marker"><svg class="ico"><use href="#i-check" /></svg></span>
+                    <div class="step__body">
+                      <div class="step__title">检索睡眠与习惯资料</div>
+                      <div class="step__meta">
+                        <span class="tool-chip">WebSearchTool</span>
+                        <span>3.8s</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="step is-done">
+                    <span class="step__marker"><svg class="ico"><use href="#i-check" /></svg></span>
+                    <div class="step__body">
+                      <div class="step__title">生成 7 天行动计划</div>
+                      <div class="step__meta">6.4s</div>
+                    </div>
+                  </div>
+                  <div class="step is-doing">
+                    <span class="step__marker"><span class="spinner" aria-hidden="true"></span></span>
+                    <div class="step__body">
+                      <div class="step__title">导出 PDF 计划书</div>
+                      <div class="step__meta">
+                        <span class="tool-chip">PDFGeneration</span>
+                        <span>正在写入…</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <span class="step__marker"></span>
+                    <div class="step__body">
+                      <div class="step__title">交付结果与复盘提醒</div>
+                      <div class="step__meta">等待中</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="mission-section" aria-labelledby="toolLabel">
+                <h3 class="section-label" id="toolLabel">最近一次工具调用</h3>
+                <div class="terminal">
+                  <div class="terminal__bar">
+                    <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="terminal__name">WebSearchTool</span>
+                    <span class="terminal__state">完成</span>
+                  </div>
+                  <div class="terminal__body">
+                    <div class="terminal__query">
+                      <span class="terminal__prompt" aria-hidden="true">›</span>
+                      <span class="js-tool-query">shift workers sleep hygiene habit formation</span>
+                    </div>
+                    <div class="terminal__result">
+                      <svg class="ico"><use href="#i-check" /></svg>
+                      3 个来源已加入任务上下文
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="mission-section" aria-labelledby="artifactLabel">
+                <h3 class="section-label" id="artifactLabel">产物</h3>
+                <div class="artifact">
+                  <span class="artifact__icon">PDF</span>
+                  <span class="artifact__text">
+                    <span class="artifact__name js-artifact-name">7-day-sleep-reset.pdf</span>
+                    <span class="artifact__meta">
+                      <span class="spinner spinner--tiny" aria-hidden="true"></span>
+                      PDF · 正在生成
+                    </span>
+                  </span>
+                  <button
+                    class="icon-btn"
+                    type="button"
+                    aria-label="下载示例产物"
+                    data-tip="下载"
+                    data-toast="样式稿中的产物为示例，并非真实文件。"
+                  >
+                    <svg class="ico"><use href="#i-download" /></svg>
+                  </button>
+                </div>
+              </section>
+
+              <p class="mission-note">
+                样式示意：完整的「计划 / 工具 / 产物」结构需要后端提供结构化 SSE 事件；当前后端只返回纯文本步骤。
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <button
+        class="scrim scrim--sidebar"
+        id="sidebarScrim"
+        type="button"
+        aria-label="关闭会话列表"
+        tabindex="-1"
+      ></button>
+      <button
+        class="scrim scrim--panel"
+        id="panelScrim"
+        type="button"
+        aria-label="关闭任务控制台"
+        tabindex="-1"
+      ></button>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <dialog class="sheet" id="promptDialog" aria-labelledby="promptDialogTitle">
+      <div class="sheet__inner">
+        <header class="sheet__head">
+          <div>
+            <span class="overline">THIS ROUND · 方案先行</span>
+            <h2 id="promptDialogTitle">把方案交给编码 Agent</h2>
+          </div>
+          <button class="icon-btn" id="closePrompt" type="button" aria-label="关闭">
+            <svg class="ico"><use href="#i-close" /></svg>
+          </button>
+        </header>
+        <div class="sheet__body">
+          <p class="sheet__lead">
+            本轮只交付「提示词 + 视觉方案」。确认方向后，打开 <code>PROMPT.md</code>，把提示词连同本预览交给编码 Agent，
+            在现有 Vue 3 + Vite 项目中实现。
+          </p>
+
+          <div class="file-list">
+            <a class="file-row" href="../PROMPT.md" target="_blank" rel="noopener">
+              <span class="file-row__icon"><svg class="ico"><use href="#i-braces" /></svg></span>
+              <span class="file-row__text">
+                <span class="file-row__name">PROMPT.md</span>
+                <span class="file-row__desc">可修改、可复制给编码 Agent 的生成提示词</span>
+              </span>
+              <span class="file-row__open">打开</span>
+            </a>
+            <a class="file-row" href="../DESIGN_SPEC.md" target="_blank" rel="noopener">
+              <span class="file-row__icon"><svg class="ico"><use href="#i-file" /></svg></span>
+              <span class="file-row__text">
+                <span class="file-row__name">DESIGN_SPEC.md</span>
+                <span class="file-row__desc">设计依据、组件映射、接口边界与验收标准</span>
+              </span>
+              <span class="file-row__open">打开</span>
+            </a>
+            <a class="file-row" href="./index.html" target="_blank" rel="noopener">
+              <span class="file-row__icon"><svg class="ico"><use href="#i-panel" /></svg></span>
+              <span class="file-row__text">
+                <span class="file-row__name">style-preview / index.html</span>
+                <span class="file-row__desc">当前视觉预览（静态样式稿）</span>
+              </span>
+              <span class="file-row__open">打开</span>
+            </a>
+          </div>
+
+          <h3>方案微调单</h3>
+          <p class="sheet__hint">把下面这段改成你的要求，连同 PROMPT.md 一起发出去。</p>
+          <textarea class="note-editor" id="noteEditor" spellcheck="false">保留「晨光生长」方向与双模式结构。请调整：
+1. 主色改为：______
+2. 普通 Agent 的语气改为：______
+3. Manus 任务控制台需要：______
+4. 暂不实现（保留为 P1）：______
+5. 其他：______</textarea>
+          <button class="btn-primary" id="copyNote" type="button">
+            <svg class="ico"><use href="#i-copy" /></svg>
+            复制微调单
+          </button>
+
+          <h3>实时换肤 <span class="h3-note">仅预览，不会改动提示词</span></h3>
+          <div class="swatches" role="group" aria-label="活力配色预设">
+            <button
+              class="swatch-btn"
+              type="button"
+              data-palette-option="sunrise"
+              aria-pressed="true"
+            >
+              <span class="swatch swatch--sunrise" aria-hidden="true"></span>
+              <span>晨光薄荷</span>
+              <small>当前方案</small>
+            </button>
+            <button
+              class="swatch-btn"
+              type="button"
+              data-palette-option="rose"
+              aria-pressed="false"
+            >
+              <span class="swatch swatch--rose" aria-hidden="true"></span>
+              <span>蜜桃西柚</span>
+              <small>更活泼</small>
+            </button>
+            <button
+              class="swatch-btn"
+              type="button"
+              data-palette-option="tide"
+              aria-pressed="false"
+            >
+              <span class="swatch swatch--tide" aria-hidden="true"></span>
+              <span>海盐柠檬</span>
+              <small>更清爽</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
